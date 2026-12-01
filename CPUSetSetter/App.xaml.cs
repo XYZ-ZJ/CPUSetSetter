@@ -48,7 +48,7 @@ namespace CPUSetSetter
             }
             catch (UnsupportedCpu ex)
             {
-                MessageBox.Show($"This system's CPU is unfortunately not supported: {ex.Message}", "CPU Set Setter", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"抱歉，不支持当前系统的 CPU：{ex.Message}", "CPU Set Setter", MessageBoxButton.OK, MessageBoxImage.Error);
                 ExitApp();
                 return;
             }
@@ -59,7 +59,7 @@ namespace CPUSetSetter
             singleInstanceMutex = new(true, mutexName, out bool isOwned);
             if (!isOwned)
             {
-                MessageBox.Show("Failed to open: App is already running", "CPU Set Setter", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("启动失败：程序已在运行中", "CPU Set Setter", MessageBoxButton.OK, MessageBoxImage.Error);
                 ExitApp();
                 return;
             }
@@ -75,6 +75,7 @@ namespace CPUSetSetter
             using Stream iconStream = GetResourceStream(new Uri("pack://application:,,,/CPUSetSetter;component/tray.ico")).Stream;
             trayIcon = new(iconStream);
             trayIcon.OpenClicked += (_, _) => ShowMainWindow();
+            trayIcon.ToggleOverlayClicked += (_, _) => UI.Tabs.Processes.CoreUsage.CoreUsageOverlayWindow.Toggle();
             trayIcon.CloseClicked += (_, _) => ExitAppGracefully();
 
             if (AppConfig.Instance.IsFirstRun)
@@ -103,7 +104,7 @@ namespace CPUSetSetter
         {
             DispatcherUnhandledException += (_, e) =>
             {
-                MessageBox.Show($"An error occurred: {e.Exception}\n{e.Exception.StackTrace}", "Unhandled error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"发生未处理的错误：{e.Exception}\n{e.Exception.StackTrace}", "未处理的错误", MessageBoxButton.OK, MessageBoxImage.Error);
             };
         }
 
@@ -166,6 +167,7 @@ namespace CPUSetSetter
 
         private void ExitApp()
         {
+            UI.Tabs.Processes.CoreUsage.CoreUsageOverlayWindow.CloseOverlay();
             trayIcon?.Dispose();
             Shutdown();
         }

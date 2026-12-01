@@ -46,7 +46,7 @@ namespace CPUSetSetter.Platforms
             }
             catch (Exception ex)
             {
-                WindowLogger.Write($"Failed to create AutoStart Task: {ex}");
+                WindowLogger.Write($"创建开机自启任务失败：{ex}");
                 return false;
             }
         }
@@ -67,7 +67,7 @@ namespace CPUSetSetter.Platforms
             }
             catch (Exception ex)
             {
-                WindowLogger.Write($"Failed to remove AutoStart Task: {ex}");
+                WindowLogger.Write($"移除开机自启任务失败：{ex}");
                 return false;
             }
         }
@@ -128,7 +128,7 @@ namespace CPUSetSetter.Platforms
             }
             catch (Win32Exception ex)
             {
-                WindowLogger.Write($"Failed to create AutoStart task: {ex}");
+                WindowLogger.Write($"创建开机自启任务失败：{ex}");
                 return false;
             }
         }

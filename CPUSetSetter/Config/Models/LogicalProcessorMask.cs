@@ -56,7 +56,7 @@ namespace CPUSetSetter.Config.Models
         /// <summary>
         /// Private constructor for creating the NoMask 
         /// </summary>
-        private LogicalProcessorMask(List<VKey> hotkeys) : this("<no mask>", string.Empty, MaskApplyType.NoMask, [], hotkeys) { }
+        private LogicalProcessorMask(List<VKey> hotkeys) : this("<无掩码>", string.Empty, MaskApplyType.NoMask, [], hotkeys) { }
 
         /// <summary>
         /// Constructor for creating a new logical processor mask

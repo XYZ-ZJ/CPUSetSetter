@@ -25,7 +25,7 @@ namespace CPUSetSetter.Util
         private bool _newVersionAvailable;
 
         [ObservableProperty]
-        private string _versionCheckState = "Version check not ran yet";
+        private string _versionCheckState = "尚未检查版本";
 
         public Version? AppVersion { get; } = Assembly.GetEntryAssembly()?.GetName().Version;
 
@@ -36,10 +36,10 @@ namespace CPUSetSetter.Util
                 if (AppVersion is not null)
                 {
                     if (AppVersion == DevVersion)
-                        return "Dev";
+                        return "开发版 (Dev)";
                     return $"v{AppVersion}";
                 }
-                return "unknown";
+                return "未知";
             }
         }
 
@@ -50,7 +50,7 @@ namespace CPUSetSetter.Util
             if (AppVersion is not null)
             {
                 if (AppVersion == DevVersion)
-                    VersionCheckState = "Version check disabled (Dev)";
+                    VersionCheckState = "版本检查已禁用 (开发版)";
                 else
                     Task.Run(RunUpdateChecker); // Only run the update checker when this app is properly versioned
             }
@@ -66,18 +66,18 @@ namespace CPUSetSetter.Util
             if (!value)
                 return;
 
-            WindowLogger.Write("A new version of CPU Set Setter is available on GitHub!");
+            WindowLogger.Write("GitHub 上有新版本的 CPU Set Setter 可用！");
 
             if (AppConfig.Instance.ShowUpdatePopup)
             {
                 App.Current.Dispatcher.InvokeAsync(() =>
                 {
                     MessageBoxResult result = MessageBox.Show(
-                        "A new version of CPU Set Setter is available!\n" +
-                        "Would you like to open the Release page now?\n" +
-                        "(Sorry, self-updaters are hard)\n\n" +
-                        "(This popup can be disabled in the Settings tab)",
-                        "New CPU Set Setter update available",
+                        "有新版本的 CPU Set Setter 可用！\n" +
+                        "是否立即打开发布页面？\n" +
+                        "（抱歉，暂不支持自动更新）\n\n" +
+                        "（可在“设置”选项卡中关闭此弹窗）",
+                        "发现新版本",
                         MessageBoxButton.YesNo,
                         MessageBoxImage.Information);
 
@@ -103,29 +103,29 @@ namespace CPUSetSetter.Util
                         if (latestVersion > AppVersion!)
                         {
                             NewVersionAvailable = true;
-                            VersionCheckState = $"A new version is available! ({latestReleaseTag})";
+                            VersionCheckState = $"发现新版本！({latestReleaseTag})";
                             return;
                         }
-                        VersionCheckState = "Currently up-to-date";
+                        VersionCheckState = "已是最新版本";
                         nextRetry = TimeSpan.FromHours(24); // No update available. Check again the next day
                     }
                     else
                     {
                         // A response was received, but not in the "vx.x.x" format like expected
-                        VersionCheckState = "Failed to parse latest version";
+                        VersionCheckState = "解析最新版本号失败";
                         return;
                     }
                 }
                 catch (HttpRequestException)
                 {
                     // Failed to reach GitHub, assume internet is down and try again soon
-                    VersionCheckState = "Version check failed";
+                    VersionCheckState = "检查更新失败";
                     nextRetry = TimeSpan.FromSeconds(60);
                 }
                 catch (Exception)
                 {
                     // Any other exception (probably NoSuccessResponseException), assume GitHub doesn't want a request for a while
-                    VersionCheckState = "Version check failed";
+                    VersionCheckState = "检查更新失败";
                     nextRetry = TimeSpan.FromHours(24);
                 }
 

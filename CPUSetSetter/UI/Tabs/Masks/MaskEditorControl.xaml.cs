@@ -151,7 +151,7 @@ namespace CPUSetSetter.UI.Tabs.Masks
         private void UpdateHotkeysDisplay()
         {
             hotkeyTextBox.Text = Hotkeys is null || Hotkeys.Count == 0 ?
-                "<no hotkey>"
+                "<无快捷键>"
                 : string.Join("+", Hotkeys);
         }
 

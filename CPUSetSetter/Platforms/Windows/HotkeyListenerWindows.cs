@@ -127,7 +127,7 @@ namespace CPUSetSetter.Platforms
                 }
                 catch (Exception ex)
                 {
-                    WindowLogger.Write($"Uncaught exception when handling KeyEvent: {ex}");
+                    WindowLogger.Write($"处理按键事件时发生未捕获的异常：{ex}");
                 }
             });
         }

@@ -18,20 +18,19 @@ namespace CPUSetSetter.Platforms
             if (!GameModeEnabled())
                 return;
 
-            WindowLogger.Write("WARNING: Windows Game Mode is enabled. This might have a severe negative impact on gaming performance/stability " +
-                "when also using CPU Set Setter on games.");
+            WindowLogger.Write("警告：Windows 游戏模式已开启。这可能会在游戏中使用 CPU Set Setter 时对游戏性能或稳定性产生严重负面影响。");
 
             if (AppConfig.Instance.ShowGameModePopup)
             {
                 App.Current.Dispatcher.InvokeAsync(() =>
                 {
                     MessageBoxResult result = MessageBox.Show(
-                        "Windows Game Mode is currently enabled.\n" +
-                        "On AMD CPUs, Game Mode is known to conflict with CPU Set Setter, leading to lower FPS and game crashes.\n" +
-                        "I am not sure if Intel CPUs are affected too. So if you have one, please share your findings with me on GitHub!\n\n" +
-                        "Would you like to open the Game Mode Settings page?\n\n" +
-                        "(This popup can be disabled in the Settings tab)",
-                        "CPU Set Setter: Windows Game Mode warning",
+                        "当前已开启 Windows 游戏模式。\n" +
+                        "在 AMD CPU 上，游戏模式已知会与 CPU Set Setter 冲突，导致帧率下降甚至游戏崩溃。\n" +
+                        "目前尚不确定 Intel CPU 是否受此影响，如果您使用的是 Intel 处理器，欢迎在 GitHub 上反馈您的测试结果！\n\n" +
+                        "是否要打开 Windows 游戏模式设置页面？\n\n" +
+                        "（可在“设置”选项卡中关闭此弹窗）",
+                        "CPU Set Setter：Windows 游戏模式警告",
                         MessageBoxButton.YesNo,
                         MessageBoxImage.Warning);
 

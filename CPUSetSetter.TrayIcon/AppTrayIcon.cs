@@ -8,13 +8,15 @@ namespace CPUSetSetter.TrayIcon
         private readonly NotifyIcon? _trayIcon;
 
         public event EventHandler? OpenClicked;
+        public event EventHandler? ToggleOverlayClicked;
         public event EventHandler? CloseClicked;
 
         public AppTrayIcon(Stream iconStream)
         {
             ContextMenuStrip trayMenu = new();
-            trayMenu.Items.Add("Open", null, (_, _) => OpenClicked?.Invoke(this, new()));
-            trayMenu.Items.Add("Close", null, (_, _) => CloseClicked?.Invoke(this, new()));
+            trayMenu.Items.Add("打开", null, (_, _) => OpenClicked?.Invoke(this, new()));
+            trayMenu.Items.Add("核心悬浮窗", null, (_, _) => ToggleOverlayClicked?.Invoke(this, new()));
+            trayMenu.Items.Add("退出", null, (_, _) => CloseClicked?.Invoke(this, new()));
             _trayIcon = new()
             {
                 Icon = new Icon(iconStream),

@@ -85,7 +85,7 @@ namespace CPUSetSetter.Config.Models
         public void RemoveRunningProcess(ProcessListEntryViewModel process)
         {
             if (!runningRuleProcesses.Remove(process))
-                WindowLogger.Write($"WARNING: {process.Name} could not be removed from ProgramRule as it did not exist");
+                WindowLogger.Write($"警告：无法从程序规则中移除 {process.Name}，因为该进程不存在");
             OnPropertyChanged(nameof(HasRunningProcesses));
         }
 

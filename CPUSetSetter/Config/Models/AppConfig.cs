@@ -83,14 +83,14 @@ namespace CPUSetSetter.Config.Models
             if (!DisableWelcomeMessage)
             {
                 WindowLogger.Write(
-                    "Welcome! Here you can apply a Core Mask to a process. Changes are also saved and applied automatically the next time it runs.\n" +
-                    "Use the Masks tab to customize your Core Masks and Hotkeys. For the advanced, use the Rules tab to create Templates for entire folders.\n" +
-                    "I hope this tool may be of use to you! For questions, issues, feedback or just to say Hi, please comment/open an Issue on GitHub!\n");
+                    "欢迎使用！您可以在此处为进程应用核心掩码，所有更改都会自动保存并在下次进程运行时自动生效。\n" +
+                    "您可以在“核心掩码”选项卡中自定义掩码与快捷键；进阶用户可在“规则”选项卡中为整个文件夹创建规则模板。\n" +
+                    "希望这款工具对您有所帮助！如有任何问题、建议或反馈，欢迎在 GitHub 上提交 Issue！\n");
             }
 
             if (CpuInfo.DieDetectionFailed && CpuInfo.Manufacturer == Manufacturer.AMD)
             {
-                WindowLogger.Write("INFO: CCD detection does not work on Windows 10. If you have a multi-CCD CPU, you need to create the CCD Core Masks manually.");
+                WindowLogger.Write("提示：Windows 10 上无法自动检测 CCD。如果您使用的是多 CCD 处理器，需要手动创建 CCD 核心掩码。");
             }
 
             bool hasChangesToSave = false;
@@ -107,7 +107,7 @@ namespace CPUSetSetter.Config.Models
                 if (names.Count > 0)
                 {
                     hasChangesToSave = true;
-                    WindowLogger.Write($"The following default Core Masks have been created: {string.Join(", ", names)}");
+                    WindowLogger.Write($"已创建以下默认核心掩码：{string.Join(", ", names)}");
                 }
             }
 
@@ -183,7 +183,7 @@ namespace CPUSetSetter.Config.Models
                 }
                 if (newNames.Count > 0)
                 {
-                    WindowLogger.Write($"The following new default Core Masks have been created: {string.Join(", ", newNames)}");
+                    WindowLogger.Write($"已创建以下新的默认核心掩码：{string.Join(", ", newNames)}");
                 }
             }
 

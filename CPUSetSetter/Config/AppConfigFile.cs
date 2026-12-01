@@ -53,7 +53,7 @@ namespace CPUSetSetter.Config
             }
             catch (Exception ex)
             {
-                WindowLogger.Write($"Failed to write config: {ex}");
+                WindowLogger.Write($"写入配置失败：{ex}");
             }
         }
 
@@ -76,12 +76,12 @@ namespace CPUSetSetter.Config
                     try
                     {
                         string backupName = BackupConfig();
-                        WindowLogger.Write($"Your config contained an error. The old config was backed up to '{backupName}'");
+                        WindowLogger.Write($"您的配置文件包含错误。旧配置已备份至“{backupName}”");
                     }
                     catch (Exception backupEx)
                     {
-                        WindowLogger.Write($"Unable to make a backup of your old config: {backupEx}\n");
-                        WindowLogger.Write("Your config contained an error. What did you do to make even the backup fail??");
+                        WindowLogger.Write($"无法备份旧配置：{backupEx}\n");
+                        WindowLogger.Write("您的配置文件包含错误，且备份也失败了。");
                     }
                 }
 
@@ -90,16 +90,16 @@ namespace CPUSetSetter.Config
             catch (Exception readEx)
             {
                 // The config file was likely corrupt
-                WindowLogger.Write($"Failed to read config: {readEx}\n");
+                WindowLogger.Write($"读取配置失败：{readEx}\n");
                 try
                 {
                     string backupName = BackupConfig();
-                    WindowLogger.Write($"Your config has been reset. The old config was backed up to '{backupName}'");
+                    WindowLogger.Write($"您的配置已重置。旧配置已备份至“{backupName}”");
                 }
                 catch (Exception backupEx)
                 {
-                    WindowLogger.Write($"Unable to make a backup of your old config: {backupEx}\n");
-                    WindowLogger.Write("Your config has been reset. What did you do to make even the backup fail??");
+                    WindowLogger.Write($"无法备份旧配置：{backupEx}\n");
+                    WindowLogger.Write("您的配置已重置，且备份也失败了。");
                 }
                 // Use the defaults
                 return JsonToConfig(ConfigJson.Default, true, false, out bool _);
@@ -138,13 +138,13 @@ namespace CPUSetSetter.Config
             {
                 if (logicalProcessorMasks.Any(existingMask => existingMask.Name == jsonMask.Name))
                 {
-                    WindowLogger.Write($"Config file contained multiple masks with the same name '{jsonMask.Name}'. The duplicate was removed.");
+                    WindowLogger.Write($"配置文件中包含多个同名掩码“{jsonMask.Name}”，已移除重复项。");
                     hadSoftError = true;
                     continue;
                 }
                 if (jsonMask.BoolMask.Count != CpuInfo.LogicalProcessorCount)
                 {
-                    WindowLogger.Write($"Config file contained incorrect mask length in mask '{jsonMask.Name}'. The invalid mask was removed.");
+                    WindowLogger.Write($"配置文件中掩码“{jsonMask.Name}”的长度无效，已移除该掩码。");
                     hadSoftError = true;
                     continue;
                 }
@@ -157,14 +157,18 @@ namespace CPUSetSetter.Config
             // Construct the ProgramRule models from the config
             List<ProgramRule> programRules = configJson.ProgramRules.Select(jsonProgramRule =>
             {
-                LogicalProcessorMask mask = logicalProcessorMasks.Single(mask => mask.Name == jsonProgramRule.LogicalProcessorMaskName);
+                LogicalProcessorMask mask = jsonProgramRule.LogicalProcessorMaskName == "<no mask>"
+                    ? LogicalProcessorMask.NoMask
+                    : logicalProcessorMasks.Single(mask => mask.Name == jsonProgramRule.LogicalProcessorMaskName);
                 return new ProgramRule(jsonProgramRule.ProgramPath, mask, jsonProgramRule.AutoReapply, true);
             }).ToList();
 
             // Construct the RuleTemplate models from the config
             List<RuleTemplate> ruleTemplates = configJson.RuleTemplates.Select(jsonRuleTemplate =>
             {
-                LogicalProcessorMask mask = logicalProcessorMasks.Single(mask => mask.Name == jsonRuleTemplate.LogicalProcessorMaskName);
+                LogicalProcessorMask mask = jsonRuleTemplate.LogicalProcessorMaskName == "<no mask>"
+                    ? LogicalProcessorMask.NoMask
+                    : logicalProcessorMasks.Single(mask => mask.Name == jsonRuleTemplate.LogicalProcessorMaskName);
                 return new RuleTemplate(jsonRuleTemplate.RuleGlob, mask);
             }).ToList();
 

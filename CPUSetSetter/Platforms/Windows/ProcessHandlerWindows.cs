@@ -164,12 +164,12 @@ namespace CPUSetSetter.Platforms.Windows
                 success = NativeMethods.SetProcessDefaultCpuSets(setLimitedInfoHandle, null, 0);
                 if (success)
                 {
-                    WindowLogger.Write($"Cleared CPU Set of '{_executableName}'");
+                    WindowLogger.Write($"已清除“{_executableName}”的 CPU Set");
                     return true;
                 }
 
                 error = Marshal.GetLastWin32Error();
-                WindowLogger.Write($"ERROR: Could not clear CPU Set of '{_executableName}': {new Win32Exception(error).Message}");
+                WindowLogger.Write($"错误：无法清除“{_executableName}”的 CPU Set：{new Win32Exception(error).Message}");
                 return false;
             }
 
@@ -184,20 +184,20 @@ namespace CPUSetSetter.Platforms.Windows
                 }
                 catch (KeyNotFoundException)
                 {
-                    WindowLogger.Write($"WARNING: Unable to include '{CpuInfo.LogicalProcessorNames[i]}' in Core Mask. It does not have a CPU Set ID");
+                    WindowLogger.Write($"警告：无法在核心掩码中包含“{CpuInfo.LogicalProcessorNames[i]}”，因为它没有 CPU Set ID");
                 }
             }
             uint[] cpuSetIdsArray = cpuSetIds.ToArray();
             success = NativeMethods.SetProcessDefaultCpuSets(setLimitedInfoHandle, cpuSetIdsArray, (uint)cpuSetIdsArray.Length);
             if (success)
             {
-                WindowLogger.Write($"Applied CPU Set '{mask.Name}' to '{_executableName}'");
+                WindowLogger.Write($"已将 CPU Set“{mask.Name}”应用到“{_executableName}”");
                 return true;
             }
 
             error = Marshal.GetLastWin32Error();
-            extraHelpString = (error == 5 && !Environment.IsPrivilegedProcess) ? " Try restarting CPU Set Setter as Admin" : " Likely due to anti-cheat";
-            WindowLogger.Write($"ERROR: Could not apply CPU Set to '{_executableName}': {new Win32Exception(error).Message}{extraHelpString}");
+            extraHelpString = (error == 5 && !Environment.IsPrivilegedProcess) ? " 请尝试以管理员身份重启 CPU Set Setter" : " 可能是由于反作弊系统拦截";
+            WindowLogger.Write($"错误：无法将 CPU Set 应用到“{_executableName}”：{new Win32Exception(error).Message}{extraHelpString}");
             return false;
         }
 
@@ -239,8 +239,8 @@ namespace CPUSetSetter.Platforms.Windows
                 if (_setLimitedInfoHandle.IsInvalid)
                 {
                     int error = Marshal.GetLastWin32Error();
-                    string extraHelpString = (error == 5 && !Environment.IsPrivilegedProcess) ? " Try restarting CPU Set Setter as Admin" : "";
-                    WindowLogger.Write($"ERROR: Could not open process '{_executableName}': {new Win32Exception(error).Message}{extraHelpString}");
+                    string extraHelpString = (error == 5 && !Environment.IsPrivilegedProcess) ? " 请尝试以管理员身份重启 CPU Set Setter" : "";
+                    WindowLogger.Write($"错误：无法打开进程“{_executableName}”：{new Win32Exception(error).Message}{extraHelpString}");
                 }
             }
             setLimitedInfoHandle = _setLimitedInfoHandle;
@@ -266,12 +266,12 @@ namespace CPUSetSetter.Platforms.Windows
                 success = NativeMethods.SetProcessAffinityMask(setInfoHandle, allMask);
                 if (success)
                 {
-                    WindowLogger.Write($"Cleared Affinity of '{_executableName}'");
+                    WindowLogger.Write($"已清除“{_executableName}”的处理器相关性");
                     return true;
                 }
 
                 error = Marshal.GetLastWin32Error();
-                WindowLogger.Write($"ERROR: Could not clear Affinity of '{_executableName}': {new Win32Exception(error).Message}");
+                WindowLogger.Write($"错误：无法清除“{_executableName}”的处理器相关性：{new Win32Exception(error).Message}");
                 return false;
             }
 
@@ -285,13 +285,13 @@ namespace CPUSetSetter.Platforms.Windows
             success = NativeMethods.SetProcessAffinityMask(setInfoHandle, bitMask);
             if (success)
             {
-                WindowLogger.Write($"Applied Affinity '{mask.Name}' to '{_executableName}'");
+                WindowLogger.Write($"已将处理器相关性“{mask.Name}”应用到“{_executableName}”");
                 return true;
             }
 
             error = Marshal.GetLastWin32Error();
-            extraHelpString = (error == 5 && !Environment.IsPrivilegedProcess) ? " Try restarting CPU Set Setter as Admin" : " Likely due to anti-cheat";
-            WindowLogger.Write($"ERROR: Could not apply Affinity to '{_executableName}': {new Win32Exception(error).Message}{extraHelpString}");
+            extraHelpString = (error == 5 && !Environment.IsPrivilegedProcess) ? " 请尝试以管理员身份重启 CPU Set Setter" : " 可能是由于反作弊系统拦截";
+            WindowLogger.Write($"错误：无法将处理器相关性应用到“{_executableName}”：{new Win32Exception(error).Message}{extraHelpString}");
             return false;
         }
 
@@ -331,8 +331,8 @@ namespace CPUSetSetter.Platforms.Windows
                 if (_setInfoHandle.IsInvalid)
                 {
                     int error = Marshal.GetLastWin32Error();
-                    string extraHelpString = (error == 5 && !Environment.IsPrivilegedProcess) ? " Try restarting CPU Set Setter as Admin" : "";
-                    WindowLogger.Write($"ERROR: Could not open process '{_executableName}': {new Win32Exception(error).Message}{extraHelpString}");
+                    string extraHelpString = (error == 5 && !Environment.IsPrivilegedProcess) ? " 请尝试以管理员身份重启 CPU Set Setter" : "";
+                    WindowLogger.Write($"错误：无法打开进程“{_executableName}”：{new Win32Exception(error).Message}{extraHelpString}");
                 }
             }
             setInfoHandle = _setInfoHandle;

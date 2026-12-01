@@ -45,7 +45,7 @@
 
                         <Border.Style>
                             <Style TargetType="Border">
-                                <Setter Property="Background" Value="{Binding BarForeground, ElementName=root}"/>
+                                <Setter Property="Background" Value="{Binding BarBrush}"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding IsParked}" Value="True">
                                         <Setter Property="Background" Value="{Binding BarParkedForeground, ElementName=root}"/>

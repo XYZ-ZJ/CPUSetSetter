@@ -36,8 +36,8 @@ namespace CPUSetSetter.UI.Tabs.Masks
             if (RuleHelpers.MaskIsUsedByRules(SelectedMask))
             {
                 // Prompt user if they're sure
-                MessageBoxResult choice = MessageBox.Show($"The Mask '{SelectedMask.Name}' is currently used by at least one Rule.\nRemoving the Mask will also remove those Rules.\nAre you sure you want to remove the Mask?",
-                    "Mask in use by Rule",
+                MessageBoxResult choice = MessageBox.Show($"核心掩码“{SelectedMask.Name}”当前正被至少一条规则使用。\n删除该掩码也将同时删除这些规则。\n确定要删除此核心掩码吗？",
+                    "掩码正在被规则使用",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Warning);
                 if (choice != MessageBoxResult.Yes)

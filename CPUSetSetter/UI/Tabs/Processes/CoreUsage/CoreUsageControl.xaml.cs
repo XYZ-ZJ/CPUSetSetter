@@ -105,7 +105,7 @@ namespace CPUSetSetter.UI.Tabs.Processes.CoreUsage
             }
             catch (Exception ex)
             {
-                WindowLogger.Write($"Error occurred in CoreUsage loop: {ex}");
+                WindowLogger.Write($"核心占用率刷新循环中发生错误：{ex}");
             }
         }
 
@@ -156,7 +156,7 @@ namespace CPUSetSetter.UI.Tabs.Processes.CoreUsage
                 // Apply the new values on the dispatcher to make sure changes are done in the same UI frame
                 await dispatcher.InvokeAsync(() =>
                 {
-                    windowIsVisible = App.Current.MainWindow.Visibility == Visibility.Visible;
+                    windowIsVisible = App.Current.MainWindow.Visibility == Visibility.Visible || CoreUsageOverlayWindow.IsOverlayVisible;
                     for (int i = 0; i < coreUsages.Count; ++i)
                     {
                         coreUsages[i].Utility = utilityValues[i];
